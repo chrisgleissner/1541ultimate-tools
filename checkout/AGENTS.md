@@ -51,6 +51,7 @@ Deploy only when the task asks for it, to a device nobody else is using. Do not 
 - Doc-only changes need no build; otherwise run the narrowest validation for what you touched.
 - **A green device run does not prove the code compiles.** Shared files under `software/io/` and `software/monitor/` are built by every target, and only the `u64*` makefiles define `U64`. A wrapper placed after an `#endif` instead of before it once broke every non-U64 target while a U64 stayed green.
 - Before you report firmware work complete, build every target: `./build-tool -s u64 u64ii u2 u2pl`. `u2pl -s` needs a cached `target/fpga/u2plus_ecp5/impl1/u2p_ecp5_impl1.bit`. `u2 -s` can stop at `No rule to make target 'rv700dd.chk'` when cached FPGA artifacts are missing; that is not a code error if `target/u2/riscv/ultimate` compiled.
+- **U2+ with FPGA:** do not use `./build-tool u2plus` without `-s`. It stops after seconds with `ultimate_recovery.qflow] Error 3`. Run `make` in `target/fpga/u2plus_recovery` and `target/fpga/u2plus_run` on the host, with a Quartus 18.1 that includes Cyclone IV E on `PATH`, then `./build-tool -s u2plus`.
 - `./build` covers neither `u2plus` nor `u2pl`. For shared code used by U2+ Nios images, also run `make u2plus_swonly` (`tooling/docs/agents/firmware-lessons.md`).
 - Bitstreams in `external/` are the maintainer's: do not rebuild or replace one for a software task. A U2+L with a mismatched ECP5 bitstream does not boot.
 
