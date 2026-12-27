@@ -20,6 +20,7 @@ Read this before touching the machine code monitor, the freezer, or code compile
 
 - For `RECOVERYAPP` targets (U2+ and U64 updaters), shared C64 or UI code must not reference machine-monitor entry points unless the target also links `run_machine_monitor.cc`, `monitor_init.cc` and a backend. Updater builds omit those, so an unguarded hook fails at link time.
 - `./build` does not cover `u2plus` or `u2pl`. For shared code used by the U2+ Nios images, run `make u2plus_swonly`, or at least `make -C target/u2plus/nios/recovery`.
+- **U2+ FPGA images:** `./build-tool u2plus` without `-s` stops after seconds with `ultimate_recovery.qflow] Error 3`. Run `make` in `target/fpga/u2plus_recovery` and `target/fpga/u2plus_run` on the host, with a Quartus 18.1 that includes Cyclone IV E on `PATH`. Then run `./build-tool -s u2plus`.
 - The firmware builds `software/httpd/c-version/lib`, selected in `target/common/environment.mk`. The `FreeRTOS/lib` port looks like the right one and is never compiled, so edits there are silently discarded by a successful build. Check with `grep -n httpd target/common/environment.mk`, and prove a change was emitted with `nios2-elf-objdump -dr` on the object.
 
 ## Waiting on a blocking call
